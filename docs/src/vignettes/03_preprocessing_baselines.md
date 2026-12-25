@@ -1,6 +1,6 @@
 # Preprocessing and Baselines
 
-The package also includes preprocessing helpers and classical synthetic-control baselines ported from the Python package.
+I ported the routines for preparing the data and fitting the classical synthetic control from the Python package.
 
 ## Matrix Helpers
 
@@ -31,7 +31,7 @@ size(Y_denoised)
 
 ## Classical Synthetic Control
 
-The synthetic-control baseline expects donor matrices with rows as time periods and columns as donor units.
+Suppose we have 10 donors and 30 years. For the synthetic control comparison I would give the routine a matrix with 30 rows and 10 columns.
 
 ```@example preprocessing
 pre_donor = permutedims(Y[2:end, 1:T0])

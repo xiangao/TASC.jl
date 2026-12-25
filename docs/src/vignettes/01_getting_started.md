@@ -33,13 +33,15 @@ rmse = sqrt(mean((pred.target[post] .- signal[1, post]) .^ 2))
 (att = round(att, digits = 3), rmse = round(rmse, digits = 3))
 ```
 
-The returned prediction stores the counterfactual path, treatment-effect path, donor fitted values, and the smoothed state distribution:
+What would we have observed without treatment? We get the estimated path and the effect for
+each date. We also get the fitted values for the donors and the smoothed distribution of the
+state.
 
 ```@example getting_started
 keys(pred)
 ```
 
-The model-based pointwise interval used in the TASC paper comes from the smoothed latent covariance:
+To get an interval at one date as in the TASC paper we use the model’s smoothed latent covariance for that date.
 
 ```@example getting_started
 se = sqrt.(max.(pred.variance, 0.0))

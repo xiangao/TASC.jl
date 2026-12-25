@@ -1,9 +1,6 @@
 # TASC.jl
 
-`TASC.jl` implements time-aware synthetic control for panel data. It fits a
-low-rank linear Gaussian state-space model on the pre-treatment outcomes, masks
-the treated outcomes after treatment, and then uses Kalman filtering and
-Rauch-Tung-Striebel smoothing to estimate the untreated path.
+In `TASC.jl` I use the data for all the units up to the last date before treatment to fit a low-rank linear Gaussian state-space model. Say unit 1 is treated. I leave out its observations after treatment. I keep the observations for the other units. I use Kalman filtering and Rauch-Tung-Striebel smoothing to get the path for unit 1 without treatment. This is time-aware synthetic control.
 
 ## Installation
 
@@ -34,7 +31,7 @@ pred = predict_counterfactual(model, Y)
 att = mean(pred.effect[(T0 + 1):end])
 ```
 
-`pred.target` is the TASC counterfactual path for the treated unit. `pred.effect` is the observed treated outcome minus that counterfactual. `pred.variance` is the model-based pointwise variance from the smoothed latent-state covariance.
+What do we subtract from the outcome we actually observed for unit 1? For each date we subtract `pred.target` and get `pred.effect`. Under our model we also have a variance for that one date, `pred.variance`. We calculate it from the covariance of the smoothed latent state.
 
 ## Documentation
 

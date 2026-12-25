@@ -68,8 +68,8 @@ end
 """
     TASCResult
 
-Fitted Time-Aware Synthetic Control model. The treated unit is assumed to be
-the first row of the input matrix.
+Which row of the data matrix did we treat? When we fit Time-Aware Synthetic Control we
+always take the first one.
 """
 struct TASCResult
     params::StateSpaceParams
